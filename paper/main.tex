@@ -1,0 +1,682 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=27mm,bottom=28mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=.89]{helvet}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{ink}{HTML}{000000}
+\definecolor{pine}{HTML}{242424}
+\definecolor{slate}{HTML}{494949}
+\hypersetup{pdftitle={The first query saving in envy-free cake cutting},
+ pdfauthor={Mack Grenfell},pdfsubject={Interval queries and certificates on common valuations},
+ linkcolor=pine,citecolor=pine,urlcolor=pine}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{slate}\small\itshape The first query saving in envy-free cake cutting}
+\fancyhead[R]{\color{slate}\small\thepage}
+\newtheoremstyle{paper}{8pt}{8pt}{\itshape}{}{\color{pine}\bfseries}{.}{.5em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cost}{Q_n(\eps)}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\definecolor{light}{HTML}{C1C1C1}
+\definecolor{pale}{HTML}{EFEFEF}
+\newcommand{\share}[3]{\colorbox{#1}{\makebox[#2\linewidth]{\rule[-5pt]{0pt}{18pt}\small\bfseries #3}}}
+\begin{document}
+\color{ink}
+\thispagestyle{plain}
+\begingroup
+\setlength{\parindent}{0pt}
+\renewcommand{\sfdefault}{lmss}
+{\fontsize{23}{27}\selectfont\bfseries\color[HTML]{000000} The first query saving in\\ envy-free cake cutting\par}
+\vspace{5pt}
+{\color[HTML]{242424}\large Sharp tolerances and the cost of certifying a division\par}
+\vspace{6pt}
+{\rmfamily\color[HTML]{000000}Mack Grenfell\hfill{\color[HTML]{494949}\small 16 December 2026}\par}
+\endgroup\vspace{15pt}
+\noindent
+\begingroup\small\color[HTML]{000000}\textbf{Abstract.}
+A deterministic protocol must terminate and bound additive envy by
+$\eps$ on every profile and every legal sequence of cut replies.
+We charge individual queries on runs where all $n\ge3$ valuations
+coincide. The optimal worst cost first drops at $\eps=1/(3n-2)$,
+from $n(n-1)$ to $n(n-1)-(n-2)$. We determine a linear number of
+successive drops and the full cost curve for three agents. Requiring
+equal shares on every common run delays the first saving to $1/n$. These lower
+bounds allow one real integral of a bounded
+Borel function against one agent's measure per query.
+For a prescribed equal-length division into finite unions of intervals
+we count interval queries only. For one agent on uniform input, a maximum cycle decomposition of
+the changes of owner gives the cost of certifying all $n$ shares equal.
+Deciding whether $K$ queries suffice is NP-complete.\par\endgroup
+
+\section{The price of the first saving}
+Suppose two rivals receive pieces of value $2t$ each, while the
+agent checking their shares receives $3t$. Learning just the sum
+$4t$ leaves open the possibility that one rival takes all $4t$.
+The envy is still at most $t$. If each remaining share has value
+$3t$, even the smaller holders tolerate this gap when they check
+every piece. Normalization gives $(3n-2)t=1$.
+
+Let $\cost$ be the least cost among deterministic interval protocols
+correct on \emph{all} profiles. Cost is the supremum over all common
+valuations and all legal replies. The same formulas hold if we charge
+only runs on the uniform profile. Put $t_s=1/(3n-2s)$.
+
+\begin{theorem}\label{th:first}
+For $n\ge3$ and $1\le s\le\lfloor(3n+5)/13\rfloor$,
+\[
+ \cost=\begin{cases}
+ n(n-1) & 0\le\eps<t_1,\\[2pt]
+ n(n-1)-s(n-2s) & t_s\le\eps<t_{s+1}.
+ \end{cases}
+\]
+At $t_1$, every common run costing less than $n(n-1)$ gives two
+pieces of value $2t_1$ and the rest value $3t_1$.
+\end{theorem}
+\noindent
+For three agents the cost drops from six to five at $1/7$. For
+$n\ge7$ the second drop occurs at $1/(3n-4)$. We do not charge the
+cost of the fallback on heterogeneous profiles.
+
+\bigskip
+\begingroup\small
+\noindent\textbf{\color{pine}Five agents at the threshold.}\quad
+The two smaller shares can be checked together.\\[5pt]
+\setlength{\fboxsep}{0pt}
+\noindent\share{light}{.15}{$2/13$}\hfill\share{light}{.15}{$2/13$}\hfill
+\share{pale}{.225}{$3/13$}\hfill\share{pale}{.225}{$3/13$}\hfill\share{pale}{.225}{$3/13$}\par
+\medskip\noindent
+Each smaller holder needs four answers. Each larger holder needs three.
+Together they use $2\cdot4+3\cdot3=17$ queries, down from twenty.
+\par\endgroup
+
+\newpage
+\section{A constraint from two opposite changes}
+Take $n\ge2$ and $\eps\ge0$. A valuation is a nonatomic Borel probability measure on
+$[0,1]$. A complete allocation is a Borel partition
+$A_1,\ldots,A_n$. Agent $i$ with valuation $v_i$ requires
+\[
+ v_i(A_j)-v_i(A_i)\le\eps\qquad(1\le j\le n).
+\]
+The next query, stopping rule and output are deterministic functions
+of the public history. Every legal run must terminate and satisfy these
+inequalities. An evaluation returns $v_i([a,b])$. A cut from $a$ with
+target $s\in[0,v_i([a,1])]$ returns any $b\in[a,1]$ with $v_i([a,b])=s$.
+The protocol must choose feasible targets. It can use any endpoints in the cake.
+
+On a fixed run each reply records the integral of an interval
+indicator, using the returned endpoint for a cut. Preserving those
+integrals preserves the run \cite[Lemma~9]{coacci}. Inductively the
+same question is asked and the recorded endpoint remains a legal
+answer. The lower bounds through Section~\ref{sec:larger} also allow
+a query returning $\int h\,dv_i$ for any bounded real Borel function
+$h$ chosen by the protocol from the history.
+
+Fix a common valuation $\mu$. Write $p_j=\mu(A_j)$ and let $m_i$
+count queries to $i$. Then $\max p_j-\min p_j\le\eps$. First suppose
+every $p_j>0$.
+\begin{lemma}\label{lem:pair}
+For any set $S$ of at least $m_i+2$ labels, there are distinct
+$j,k\in S$ with
+\[
+                  p_j+p_k\le p_i+\eps.                 \tag{1}
+\]
+One of the two labels may be $i$.
+\end{lemma}
+\begin{proof}
+Let $h_r$ be the recorded functions for agent $i$. Find a nonzero
+vector $b$ supported on $S$ satisfying
+\[
+ \sum_\ell p_\ell b_\ell=0,\qquad
+ \sum_\ell b_\ell\int_{A_\ell}h_r\,d\mu=0
+                  \quad(1\le r\le m_i).
+\]
+There are more unknowns than equations. Write $a=b_j=\max b_\ell>0$
+and $-c=b_k=\min b_\ell<0$. Change only agent $i$. On $A_\ell$
+use the densities $1+b_\ell/c$ and $1-b_\ell/a$ relative to $\mu$
+in separate runs.
+Both are nonnegative, normalized and consistent with every reply.
+Comparing to $j$ in the first and $k$ in the second gives
+\begin{align*}
+ (a+c)p_j &\le (c+b_i)p_i+c\eps,\\
+ (a+c)p_k &\le (a-b_i)p_i+a\eps.
+\end{align*}
+If a comparison is with $i$ itself it holds automatically. Adding
+eliminates the unknown change of the agent's own value.
+\end{proof}
+
+\paragraph{The feasible mass vectors.}
+Keep agent $i$'s conditional measure on each piece fixed and vary the
+masses $z_\ell$. The resulting polytope $P_i$ is given by
+\[
+ z\ge0,\quad \sum_\ell z_\ell=1,\qquad
+ \sum_\ell \frac{z_\ell}{p_\ell}\int_{A_\ell} h_r\,d\mu
+      = \int h_r\,d\mu\quad(1\le r\le m_i).
+\]
+If any pieces are null, omit their terms and fix their masses at zero.
+The polytope contains $p$. Replay gives $z_j\le z_i+\eps$ throughout
+$P_i$. At each vertex at most $m_i+1$ coordinates are positive,
+since dependent columns on the support permit a two-sided change.
+
+\newpage
+\section{How many answers can one agent save?}
+Order the labels so $p_1\le\cdots\le p_n$. For $\eps<t_{s+1}$ in
+Theorem~\ref{th:first}, $3n-2s-2\ge2n-1$, so
+$p_1\ge(1-(n-1)\eps)/n>\eps$. If $m_i\le n-2$, Lemma~\ref{lem:pair}
+gives
+\[
+ p_1+p_2\le p_i+\eps\le p_n+\eps\le p_1+2\eps.
+\]
+Thus $p_2\le2\eps$ and $p_n\le3\eps$. Neither of the two smallest
+holders can save, since that would give $p_1\le\eps$.
+Summing the caps gives $1\le(3n-2)\eps$, with equality only for the
+values in Theorem~\ref{th:first}. This proves the first lower bound
+and rigidity.
+
+For the later drops we need to count how many pieces can disappear
+at a vertex of $P_i$. From now on suppose a saving occurs. Measure
+masses in units of $\eps$ and write
+\[
+ x=p_1/\eps,\quad T=1/\eps,\quad H=\{\ell:p_\ell\le2\eps\},
+ \quad h=|H|,\quad k=\max_i(n-1-m_i).
+\]
+
+\begin{lemma}\label{lem:savings}
+For $k\ge1$ we have
+\[
+ T\le(n-h)(x+1)+\min\{2h,(h-k)(x+2)\}\le3n-2k.
+\]
+If $h<2k$, then $T\le 3n-2k-(2n-k)(2k-h)/k$.
+\end{lemma}
+\begin{proof}
+Take $i$ saving $k$ queries. Each vertex $z$ of $P_i$ has at least
+$k$ zeros. For any such zero $u$, take $b_\ell=z_\ell/p_\ell-1$.
+This nonzero vector satisfies the equations in Lemma~\ref{lem:pair}
+and $u$ is a minimizer. Pairing it with any maximizer $j$ there gives
+$p_u+p_j\le p_i+\eps\le p_1+2\eps$. Thus every zero lies in $H$.
+
+At each vertex at most $h-k$ entries in $H$ are positive, each
+at most $z_i+\eps$. The resulting linear inequality
+$z(H)\le(h-k)(z_i+\eps)$ holds on the whole polytope, in particular
+at $p$. Consequently
+\[
+ hx\le p(H)/\eps\le\min\{2h,(h-k)(x+2)\}.
+\]
+Each remaining entry is at most $x+1$ units. This proves the first
+inequality. Since $x\le2$, its right side is at most
+$3n-\max\{h,4k-h\}\le3n-2k$.
+
+If $u=2k-h>0$, then $hx\le(h-k)(x+2)$ gives
+$x\le 2-2u/k$. Substituting in
+$T\le(n-h)(x+1)+(h-k)(x+2)$ gives the sharper bound.
+\end{proof}
+
+\noindent
+In particular $T>3n-2s-2$ forces $k\le s$. At $T=3n-2s$ a saving
+of $s$ by one agent forces $h=2s$, all $2s$ small masses equal to
+$2\eps$ and all remaining masses equal to $3\eps$.
+
+\paragraph{Why a third small piece is insufficient.}
+Consider a putative saving of two queries by one agent, with only
+three pieces in $H$. At every vertex at least two of the three
+disappear. The remaining one carries at most $z_i+\eps$. Averaging
+over vertices would give $3p_1\le p(H)\le p_i+\eps\le p_1+2\eps$,
+contrary to $p_1>\eps$. The proof above quantifies this obstruction
+when more than two queries are saved.
+
+\newpage
+\section{Counting the savings across agents}
+\begin{proof}[Proof of Theorem~\ref{th:first}]
+It remains to bound the total saving for $t_s\le\eps<t_{s+1}$
+and to construct matching protocols. Write $g(a)=a(n-2a)$.
+The range $13s\le3n+5$ implies $n\ge4s-1$. Thus $g$ is strictly
+increasing on the integers from $0$ to $s$. Assume some agent saves
+a query, since otherwise the bound is immediate. If $k=1$, the two
+smallest holders cannot save, so the saving is at most $g(1)$.
+
+Suppose $k\ge2$. We claim $x>3/2$. Otherwise Lemma~\ref{lem:savings}
+gives
+\[
+ T\le \tfrac52 n+\min\{-h/2,h-7k/2\}\le\tfrac52n-\tfrac52 .
+\]
+Use the first term for $h\ge5$ and the second for $h\le4$.
+But $T>3n-2s-2\ge\tfrac52n-\tfrac52$. This proves the claim.
+Now no holder in $H$ can save, since
+$p_1+p_2>3\eps\ge p_i+\eps$ for every $i\in H$.
+
+Thus at most $k(n-h)$ queries are saved. If $h\ge2k$ this is at
+most $g(k)\le g(s)$. Otherwise put $u=2k-h$ and $a=s-k$.
+The sharper bound of Lemma~\ref{lem:savings} gives
+\[
+ 6u\le (2n-k)u/k< 2(a+1),
+\]
+where $n\ge4s-1$ and $k\ge2$ give the first inequality. Hence
+$3u\le a$ by integrality. Since $13s\le3n+5$ and $a\ge1$,
+\[
+ g(s)-g(k)=a(n-4s+2a)\ge a(s+1)/3>ku.
+\]
+This gives the requisite bound even when $h<2k$.
+
+For $\eps<t_1$, one holder makes $n-1$ prefix cuts to create
+consecutive equal shares. Each other holder evaluates all but the
+last share, inferring the last value by normalization. For
+$t_s\le\eps<t_{s+1}$ a small holder makes the cuts for the list
+\[
+ \underbrace{2t_s,\ldots,2t_s}_{2s\ \mathrm{pieces}},\quad
+ \underbrace{3t_s,\ldots,3t_s}_{n-2s\ \mathrm{pieces}} .
+\]
+Each other small holder checks the list in $n-1$ queries. Each large
+holder checks the $s$ successive pairs of small pieces and the
+$n-2s$ other pieces, inferring one block value. This saves $s$
+queries per large holder. If all checks pass, a large holder values
+her share at $3t_s$ and each rival at most $4t_s$. Small holders
+know all values and face the same maximum gap $t_s$.
+
+Throughout, cuts are from 0 at successive cumulative targets.
+Strictly increasing targets give strictly ordered roots even on a
+common valuation with flat portions. Common runs always pass. On a
+failed check discard the proposal and restart on the full cake with
+a bounded exact protocol \cite{aziz}. For a guarantee explicitly
+covering every legal cut reply see \cite[Theorem~1.1]{tight}.
+\end{proof}
+
+\newpage
+\section{Equal shares and larger tolerances}\label{sec:equal}
+What changes if every common run must give all holders the same
+common value? Let $E_n(\eps)$ denote the cost with this requirement.
+
+\begin{theorem}
+For $n\ge3$, $E_n(\eps)=n(n-1)$ for $0\le\eps<1/n$, while
+\[
+ E_n(1/n)=n\lceil(n-1)/2\rceil.
+\]
+\end{theorem}
+\begin{proof}
+Below $1/n$, (1) forces $m_i\ge n-1$ for every agent. Equal prefix
+cuts and checks attain the bound. At $1/n$, take a vertex minimizing
+$z_i$ in $P_i$. Since $p\in P_i$, $z_i\le1/n$. If $z_i>0$, at most
+$m_i$ rivals carry mass, each at most $2/n$. Hence $1\le(1+2m_i)/n$.
+If $z_i=0$, at most $m_i+1$ rivals carry mass, each at most $1/n$.
+
+For the matching construction number the consecutive pieces from 1.
+Each odd holder supplies the internal boundaries adjacent to her
+piece by prefix cuts, with target $j/n$ at boundary $j$. Each
+internal boundary is requested exactly once. Restart on disordered
+cuts or any failed check, as before.
+
+Each odd holder knows her own value $1/n$ and the totals to her
+left and right. On each side separately group the rivals in pairs
+with at most one singleton. Check that block values match their
+sizes divided by $n$, inferring one block per nonempty side. Each
+inference pays for one cut. Since the left side has even size,
+the cost is $\lceil(n-1)/2\rceil$.
+
+Each even holder groups the other pieces in cyclic order in pairs
+with at most one singleton. Check these blocks and her own piece,
+inferring one value. A wrapping block takes one evaluation of its
+complement. Thus the same count applies. On acceptance every holder
+knows her own value and a cap of $2/n$ for each rival. Common runs
+always pass.
+\end{proof}
+
+\paragraph{The full range up to constants.}
+For $n\ge2$ and $0\le\eps<1$,
+\[
+ \max\left\{n,\frac{n^2}{1+n\eps}-n\right\}
+ \le \cost \le n-1+(n-1)
+ \left\lceil\frac{n-1}{\lfloor1+n\eps\rfloor}\right\rceil .
+\]
+Use one cutter for equal shares and cyclic groups of size at most
+$\lfloor1+n\eps\rfloor$ for the other holders. Conversely a vertex
+minimizing $z_i$ in $P_i$ has at most $m_i+1$ positive entries, each
+at most $p_i+\eps$. Sum $m_i+1\ge1/(p_i+\eps)$ and use convexity.
+No piece has common mass one, so an unqueried holder could concentrate
+her measure on a positive rival piece. Thus $m_i\ge1$.
+These bounds give $\cost=\Theta(n^2/(1+n\eps))$ uniformly, using
+$\lfloor1+n\eps\rfloor\ge(1+n\eps)/2$. At $\eps\ge1$ the unrestricted
+cost is zero.
+
+\newpage
+\section{Fixed tolerances and the three-agent curve}\label{sec:larger}
+For a fixed tolerance $0<\eps<1$ the leading constant in the cost
+counts the minimum number of cuts needed to divide
+the cake into blocks of value at most $\eps$.
+
+\begin{theorem}\label{th:fixed}
+For an integer $1\le k<n$ and $1/(k+1)\le\eps<1/k$,
+\[
+                 nk-k^2<\cost\le nk .
+\]
+In particular, for fixed $0<\eps<1$ the ratio $\cost/n$ tends to
+$\lceil1/\eps\rceil-1$.
+\end{theorem}
+\begin{proof}
+One holder makes $k$ prefix cuts for $k+1$ equal blocks. Each
+other holder checks all but one block, with the usual restart on
+disagreement. Subdivide the blocks arbitrarily into $n$ consecutive
+pieces in total, one per holder. Each rival receives a subset of a
+block, worth at most $1/(k+1)$ to any holder who passed the checks.
+
+Suppose $m_i<k$. At a vertex minimizing $z_i$ in $P_i$, we must
+have $z_i>0$. Otherwise at most $k$ positive entries, each at most
+$\eps<1/k$, would sum to one. Thus there are at most $m_i$ positive
+rival entries, so
+\[
+ 1\le (m_i+1)z_i+m_i\eps,\qquad
+ p_i\ge z_i\ge\frac{1-m_i\eps}{m_i+1}>
+             \frac{k-m_i}{k^2}.
+\]
+The strict inequality uses $m_i\ge1$. Summing over holders with
+$m_i<k$ gives a total saving of less than $k^2$ against $nk$.
+\end{proof}
+
+\paragraph{One query per holder.}
+For $n\ge4$, the first tolerance allowing cost $n$ is $1/2$.
+Indeed, when $\eps<1/2$ the same vertex argument with $m_i=1$
+gives $p_i\ge(1-\eps)/2>1/4$, impossible for every holder at once.
+For $1/2\le\eps<1$ use Theorem~\ref{th:fixed} with $k=1$.
+
+\paragraph{Three agents.}
+The complete answer is
+\begin{center}\small
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+Tolerance & $[0,1/7)$ & $[1/7,1/5)$ & $[1/5,1/3)$ & $[1/3,1)$ & $[1,\infty)$\\
+\midrule
+$Q_3(\eps)$ & 6 & 5 & 4 & 3 & 0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For $\eps<1/3$, if $q\ge1$ agents get one query each, their shares
+are at least $(1-\eps)/2$ by the two-coordinate bound. The others
+get at least $(1-3\eps)/2$ by envy. Hence
+$2\ge q(1-\eps)+(3-q)(1-3\eps)$, giving $\eps\ge1/(9-2q)$.
+Costs at most $5,4,3$ force $q\ge1,2,3$, respectively.
+Theorem~\ref{th:first} supplies the first two upper bounds. At $1/5$, one
+holder cuts the list $(1/5,2/5,2/5)$ and takes the first share.
+Each other holder checks only her own $2/5$, leaving at most $3/5$
+for either rival. Restart on failure. From $1/3$ up to $1$, use
+the equal-share protocol of Section~\ref{sec:equal} and the lower
+bound of one query per agent.
+
+\newpage
+\section{Certifying a prescribed division}
+Fix a partition into finite unions of intervals with each owner
+receiving length $1/n$. A certificate for agent $i$ consists of
+interval values on the uniform input that guarantee her envy bound
+for every nonatomic valuation giving those values. This is precisely
+what her part of any successful uniform transcript must do.
+Conversely one may evaluate the intervals, accept the prescribed
+allocation on agreement and otherwise restart. This section counts
+interval queries only.
+
+Ignore endpoint assignments. Read the owners of the positive-length
+open cells between distinct breakpoints and merge equal neighbors,
+including across the seam $0=1$. Add both lengths for a merged seam
+run. Each of the $r$ changes of one-sided owner from $u$ to $v$
+gives an arc $u\to v$ of a multigraph $G$. The cyclic word gives
+an Euler tour. Write $c(G)$ for the largest number of directed simple
+cycles in a partition of the indexed arcs.
+
+\begin{theorem}\label{th:word}
+The minimum exact certificate size for each agent is $r-c(G)$.
+The minimum total is $n(r-c(G))$. Optimal queries may use just the
+changes of owner as endpoints.
+\end{theorem}
+
+\begin{proof}
+Let $V$ be the span of the constant function and the queried interval
+indicators, modulo length-zero sets. For every $j$ put
+$f_j=\ind_{A_j}-\ind_{A_i}$. If $f_j\notin V$, its residual $g$
+after orthogonal projection onto $V$ in $L^2$ is a bounded step
+function. The probability density $1+\delta g$ for small $\delta>0$
+preserves all replies and gives envy $\delta\|g\|_2^2>0$.
+Thus $V$ contains all $f_j$ and hence all piece indicators, since
+$\sum_j f_j=1-n\ind_{A_i}$. Conversely this containment certifies
+the tie. All functions here are step functions, so equality almost
+everywhere can lose only finitely many endpoints.
+
+Record jumps on the circle at every change of owner and query
+endpoint. The kernel consists of constants. In a graph on these
+positions, including isolated changes, give each query an undirected
+edge joining its two endpoints. Its jumps are a difference of two
+coordinate vectors, zero for a loop. Within each connected
+component the edge differences span exactly the vectors of sum zero,
+by summing along paths. An owner change $u\to v$ contributes the
+vector $e_v-e_u$ across the piece indicators. Thus containment is equivalent to
+each component collecting arcs of $G$ with equal indegree and
+outdegree at each owner.
+
+Each nonempty balanced set decomposes into cycles by repeatedly
+removing a directed cycle. Hence at most $c(G)$ components contain
+changes. Connecting $s$ changes costs at least $s-1$ queries even
+with extra endpoints. This gives the lower bound. Conversely, for
+each cycle in a maximum decomposition join its change positions
+by a tree, querying the interval between the two positions on each
+edge. The component criterion proves sufficiency.
+\end{proof}
+
+\noindent
+Both words below have six changes and two runs per owner. Number
+the changes from 1 to 6, starting just after the first symbol.
+A pair $ab$ denotes the interval joining changes $a$ and $b$.
+\begin{center}\small
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Owner order & Changes grouped by cycle & Queries per agent\\
+\midrule
+$1\,2\,3\,1\,2\,3$ & $(1,2,3)\ (4,5,6)$ & $12,\ 23,\ 45,\ 56$\\
+$1\,2\,3\,1\,3\,2$ & $(1,6)\ (2,5)\ (3,4)$ & $16,\ 25,\ 34$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\newpage
+\section{Small errors and arbitrary endpoints}
+Let $d$ be the length of the shortest cyclic run. Query endpoints can
+be arbitrarily close to changes of owner, so simply snapping each
+endpoint to a nearby change could invalidate a certificate.
+
+\begin{proposition}\label{prop:round}
+If $0\le(n-1)\eps<d$, Theorem~\ref{th:word} still gives the minimum
+for additive $\eps$-certificates of the prescribed division.
+\end{proposition}
+\begin{proof}
+Subdivide the line at all distinct breakpoints and query endpoints,
+keeping only positive-length cells. Let $x$ be
+the vector of cell lengths, $M$ the matrix of queried indicators on
+the cells with a row of ones included, and $f_j$ the vector from
+the preceding proof. Any $z\ge0$ with $Mz=Mx$ can be realized
+by a density constant on each cell. This set of $z$ contains $x$ and
+is compact by normalization. For each $j\ne i$, linear programming
+duality with unrestricted multipliers gives
+\[
+ \eps\ \ge\ \max_{z\ge0,\ Mz=Mx} f_j^\top z
+       = \min_{M^\top y\ge f_j} x^\top M^\top y .
+\]
+The minimum has an integral solution. Indeed, each row of $M$
+has consecutive ones. In any square submatrix subtract each previous
+column from its successor, working from right to left. Each row now
+has at most one $1$ and one $-1$, so the determinant is $0$ or
+$\pm1$. Expand inductively on a row with at most one entry, or
+use zero row sums if every row has two. Keeping a basis of the rows
+of $M$ preserves the possible majorants $M^\top y$ and the objective.
+The reduced dual has no lines, so an optimal vertex exists. Its active
+constraints have integer right sides from $f_j$, hence Cramer's rule
+gives integrality even for irrational cell lengths.
+
+Choose such an optimum $y^{(j)}$ for each rival. The slack
+$M^\top y^{(j)}-f_j$ is nonnegative and integer-valued with integral
+at most $\eps$, since $x^\top f_j=0$. It is at least one on any
+cell where it is positive. The union of these exceptional cells
+over all rivals has length at most $(n-1)\eps<d$.
+Choose one interior point of each cyclic run outside this union
+and away from endpoints. On those points all differences belong
+to the restricted row span. In cyclic order each query selects a
+consecutive block, possibly empty or full. Extend the selected
+block to the corresponding whole runs, dropping constant rows and
+using a complement and the constant if a block wraps around 0.
+The same identities now hold on entire runs away from endpoints.
+Thus we have an exact certificate at no greater cost.
+\end{proof}
+
+\paragraph{Why the interval restriction matters.}
+For $123123$, the two whole-owner indicators for owners 1 and 2
+would certify all three masses in two integral queries. Intervals
+require four, even with the small errors above.
+
+There is still a restriction on any exact common run. The constant and the functions
+recorded for $i$ must span every piece indicator in $L^2(\mu)$.
+The bounded projection residual argument of Theorem~\ref{th:word}
+applies with density relative to $\mu$. At $m_i=n-1$ the span is
+exactly the $n$-dimensional space of functions constant on each
+piece. In particular every queried interval is a union of whole
+pieces modulo $\mu$-null sets, with value a multiple of $1/n$.
+This necessity alone need not control valuations singular to $\mu$.
+
+\newpage
+\section{Computing the cost}
+Let $n$ vary. Encode an explicit ordered list of rational breakpoints
+and owner labels in binary, with total length $1/n$ for each owner.
+The input includes a designated agent and a nonnegative integer $K$.
+
+\begin{proposition}
+Deciding whether the agent has an exact certificate of at most $K$
+interval queries is NP-complete. The same holds at the positive
+tolerance $\eps=d/(2n)$ computed from the input.
+\end{proposition}
+\begin{proof}
+A witness partitions the indexed arcs into at least $r-K$ simple
+directed cycles. Adjacency, simplicity and exact coverage can all be
+checked in polynomial time, as can the lengths and $d$ by rational
+arithmetic. Proposition~\ref{prop:round} transfers this criterion to
+the stated tolerance.
+
+For hardness start from a valid, explicitly given partial Latin
+square \cite{colbourn}. Orient the complete
+tripartite graph on rows, columns and symbols cyclically in that
+order. For each filled entry remove its row--column--symbol triangle.
+These triangles are arc-disjoint. The remainder is balanced and its
+arcs partition into triangles exactly when the square can be completed.
+Indeed each unfilled cell needs one symbol, and each unused row--symbol
+or column--symbol pair must occur once.
+
+Discard isolated vertices. If there is more than one weak component,
+identify one chosen vertex from each component to a single vertex.
+A simple cycle stays in one original component, since it cannot
+visit the common vertex twice. This preserves the triangle question
+and creates a connected balanced graph with no cycles of length
+less than three. A full square maps to consecutive thirds with $K=2$.
+Otherwise $b$ blanks give $r=3b$ arcs, so $c(G)\le r/3$ with equality
+precisely in the yes case.
+
+Read an Euler tour as a cyclic word of arc tails. For the resulting
+$n$ vertices give each occurrence of $v$ length
+$1/(n\deg^+(v))$. Consecutive tails differ even across the seam.
+Each $v$ occurs $\deg^+(v)$ times, so its total length is $1/n$.
+The product of the $r$ denominators has $O(r\log(nr))$ bits. Thus
+the prefix sums have polynomial bit length. Set $K=2r/3$ and apply
+Theorem~\ref{th:word} and Proposition~\ref{prop:round}.
+\end{proof}
+
+\paragraph{Fixed number of owners.}
+For fixed $n$, tabulate the optimum by the multiplicities remaining
+on the $n(n-1)$ ordered pairs. Start with zero on the empty graph.
+At each nonempty balanced state remove one available simple cycle,
+maximizing one plus the smaller optimum over the finitely many
+cycle types. There are at most $(r+1)^{n(n-1)}$ states, polynomial
+in the explicit input size for fixed $n$.
+
+\paragraph{Interchange distance.}
+The mismatch arcs of the owner word and its one-place rotation are
+precisely the arcs of $G$. Thus $r-c(G)$ is also the minimum number
+of arbitrary swaps taking one word to the other \cite{amir}.
+Bonnet, Miltzow and Rz\k{a}\.zewski \cite[Section~7.2]{bonnet} prove
+hardness of directed triangle decomposition on Eulerian digraphs
+without digons and use the same $2r/3$ threshold for colored token
+swapping. The cake application rests on the interval equivalence,
+the equal-length realization and the transfer to positive error.
+
+\newpage
+
+\section{Scope and earlier bounds}
+\paragraph{Choosing a root.}
+All common-profile bounds here still hold if the oracle must always
+return the leftmost root, or always the rightmost. In the lower
+bounds every altered measure $\nu$ is absolutely continuous with
+respect to the original $\mu$. For $0<\eta<1$ use
+$(1-\eta)\nu+\eta\mu$ instead. This preserves the same equations
+and exactly the null intervals of $\mu$, hence the entire set of
+roots around each recorded endpoint. Letting $\eta$ decrease to
+zero gives each required envy inequality. The same argument applies
+to the cell masses in Proposition~\ref{prop:round}. The constructions
+already tolerate all roots.
+
+\paragraph{Earlier bounds.}
+Procaccia \cite[Lemmas~3.3--3.5]{proc} perturbs values inside gaps
+between queried points. Coacci \cite[Theorems~15, 21--22]{coacci}
+obtains $n\max\{\lfloor n/2\rfloor,2\}$ on the uniform input with
+interval queries for $n\ge3$. Coacci also gives the six-answer
+certificate for thirds and notes that a uniform adversary cannot
+improve the three-agent bound. The boundary test in
+\cite[Lemma~4.2]{tight} gives $n(n-1)$ directly for prefix queries
+with finite-interval outputs, since one query exposes one point.
+The cubic worst-case lower bound there uses heterogeneous profiles.
+
+Farhadi and Hajiaghayi \cite[Theorem~2.3]{random} give a quadratic
+lower bound on the expected cost on uniform input for exact
+randomized protocols with fixed positive success probability. At
+probability one their stated bound is $n(n-1)/2$ for $n\ge3$.
+Replay here uses correctness on every run and therefore does not
+automatically cover exceptional random tapes.
+
+The argument on uniform input depends on counting individual
+answers. One interval can have two useful endpoints but gives only
+one equation. Even at positive tolerance, a saving before $1/n$
+requires unequal treatment of identical valuations on that run.
+Theorem~\ref{th:first} gives the first such tolerance and subsequent
+costs for a range of $s$. We do not claim that the restriction
+$13s\le3n+5$ is sharp. The full sequence of optimal common costs for general $n$
+and the exact three-agent worst case on heterogeneous profiles
+remain unresolved here.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{amir} A. Amir, T. Hartman, O. Kapah, A. Levy and E. Porat.
+\href{https://doi.org/10.1137/080712969}{On the cost of interchange rearrangement in strings}.
+\emph{SIAM J. Comput.} 39 (2009).
+\bibitem{aziz} H. Aziz and S. Mackenzie.
+\href{https://arxiv.org/abs/1604.03655}{A discrete and bounded envy-free cake cutting protocol for any number of agents}.
+FOCS, 2016.
+\bibitem{bonnet} \'E. Bonnet, T. Miltzow and P. Rz\k{a}\.zewski.
+\href{https://doi.org/10.1007/s00453-017-0387-0}{Complexity of token swapping and its variants}.
+\emph{Algorithmica} 80 (2018), 2656--2682.
+\bibitem{coacci} L. Coacci.
+\href{https://hexagonmath.org/pdf/2612.02773v1}{Three agents need six queries.
+A machine-checked lower bound for envy-free cake cutting}.
+Hexagon 2612.02773v1, 2026.
+\bibitem{colbourn} C. J. Colbourn.
+\href{https://doi.org/10.1016/0166-218X(84)90075-1}{The complexity of completing partial Latin squares}.
+\emph{Discrete Appl. Math.} 8 (1984), 25--30.
+\bibitem{random} A. Farhadi and M. Hajiaghayi.
+\href{https://arxiv.org/abs/2611.11424v2}{The query complexity of envy-free division.
+Cake, chores, and mixed resources}. arXiv:2611.11424v2, 2026.
+\bibitem{proc} A. D. Procaccia.
+\href{https://www.ijcai.org/Proceedings/09/Papers/049.pdf}{Thou shalt covet thy neighbor's cake}.
+IJCAI, 2009.
+\bibitem{tight}
+\href{https://hexagonmath.org/pdf/2612.00180v3}{Tight deterministic bounds for exact envy-free cake cutting}.
+Hexagon 2612.00180v3, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

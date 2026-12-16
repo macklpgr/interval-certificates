@@ -1,0 +1,38 @@
+# The first query saving in envy-free cake cutting
+
+Mack Grenfell · 16 December 2026
+
+[Paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Finite checks](checks/check.py)
+
+A deterministic protocol must work for every valuation profile and every legal sequence of cut replies. We measure its cost on runs where all valuations agree. For three agents, the minimum number of queries depends on the allowed additive envy as follows.
+
+| Tolerance | Queries |
+| --- | ---: |
+| 0 to below 1/7 | 6 |
+| 1/7 to below 1/5 | 5 |
+| 1/5 to below 1/3 | 4 |
+| 1/3 to below 1 | 3 |
+| 1 or more | 0 |
+
+For n ≥ 3 the first saving occurs at 1/(3n−2). The paper gives a sequence of exact costs, the first saving under an equal-value requirement and the limiting cost per holder for fixed positive tolerance below one. It leaves the three-agent worst case over heterogeneous profiles unresolved.
+
+For prescribed equal-length divisions into finite unions of intervals, a separate result identifies the minimum number of interval queries certifying a tie. This number depends on the cyclic order of the owners. The NP-completeness result uses a variable number of owners. Its positive tolerance depends on the instance.
+
+## Authorship and review
+
+This preprint is primarily AI-generated. OpenAI Codex developed the arguments from a supplied note, checked prior work, wrote the paper and ran the computations. Additional Codex and Gemini Neon reviews of an earlier draft identified clarifications and suggested stronger results. The final extensions were developed during revision. Mack Grenfell is the named author. The paper has no independent human review or formal proof verification.
+
+## Reproduction
+
+Use a current TeX Live distribution with the packages listed in the preamble, including mathpazo and microtype. The bibliography is embedded. Run from this directory with Python 3.9 or later.
+
+```sh
+cd paper
+pdflatex -no-shell-escape -halt-on-error main.tex
+pdflatex -no-shell-escape -halt-on-error main.tex
+pdflatex -no-shell-escape -halt-on-error main.tex
+cd ..
+python3 checks/check.py
+```
+
+The standard-library script compares directed cycle decomposition to exact integer elimination on candidate interval sets. It covers 58 cyclic words of lengths two through six up to relabelling, keeping the starting position. For 3 through 100 agents it checks the arithmetic of 1,158 cost plateaus and the distribution of cuts and evaluations in 98 equal-share protocols. These finite checks supplement the proofs and do not test arbitrary protocols.
