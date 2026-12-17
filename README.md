@@ -1,6 +1,6 @@
 # The first query saving in envy-free cake cutting
 
-Mack Grenfell · 16 December 2026
+Mack Grenfell · v2 · 17 December 2026
 
 [Paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Finite checks](checks/check.py) · [Citation](#citation)
 
@@ -24,7 +24,9 @@ This preprint is primarily AI-generated. OpenAI Codex developed the arguments fr
 
 ## Correction to reference 8
 
-The v1 bibliography omitted the contributors to [*Tight Deterministic Bounds for Exact Envy-Free Cake Cutting*](https://hexagonmath.org/2612.00180v3). In the order given there, they are Haris Aziz, Simina Brânzei, Alireza Farhadi, MohammadTaghi Hajiaghayi, Simon Mackenzie, Ariel D. Procaccia, Alexandros Psomas, Prasanna Ramakrishnan, Nisarg Shah, Mashbat Suzuki and Qilin Ye.
+Version 2 adds the names of the eleven contributors omitted from reference 8 in [v1](https://github.com/macklpgr/interval-certificates/releases/tag/v1). No theorem, proof or computation changed.
+
+The contributors to [*Tight Deterministic Bounds for Exact Envy-Free Cake Cutting*](https://hexagonmath.org/2612.00180v3), in the order given there, are Haris Aziz, Simina Brânzei, Alireza Farhadi, MohammadTaghi Hajiaghayi, Simon Mackenzie, Ariel D. Procaccia, Alexandros Psomas, Prasanna Ramakrishnan, Nisarg Shah, Mashbat Suzuki and Qilin Ye.
 
 ## Reproduction
 
@@ -43,12 +45,12 @@ The standard-library script compares directed cycle decomposition to exact integ
 
 ## Citation
 
-[Mack Grenfell](https://orcid.org/0009-0009-6690-5121) (contributor). *The first query saving in envy-free cake cutting*. Preprint, 2026. [GitHub release v1](https://github.com/macklpgr/interval-certificates/releases/tag/v1).
+[Mack Grenfell](https://orcid.org/0009-0009-6690-5121) (contributor). *The first query saving in envy-free cake cutting*. Preprint, 2026. [GitHub release v2](https://github.com/macklpgr/interval-certificates/releases/tag/v2).
 
 The text is primarily AI-generated. The [citation file](CITATION.cff) lists names for contributor credit only.
 
-[Source and checks at `c6ad8090167f`](https://github.com/macklpgr/interval-certificates/tree/c6ad8090167ffba024a9a10aa7ae3b7940cd3bf3) · [Original release PDF](https://github.com/macklpgr/interval-certificates/releases/download/v1/interval-certificates.pdf)
+[Source and checks at v2](https://github.com/macklpgr/interval-certificates/tree/v2) · [Version 2 PDF](https://github.com/macklpgr/interval-certificates/releases/download/v2/interval-certificates.pdf) · [Original release PDF](https://github.com/macklpgr/interval-certificates/releases/download/v1/interval-certificates.pdf)
 
-SHA-256 of the release PDF
+SHA-256 of the v2 PDF
 
-`bec3d53ab43ebf897a9d56fb84c1a0ffc3e2676d383d3c21dac32991250a6ea0`
+`98be5c522390011a4a10d0b7cbf18cb042f2e471713ab54168e151465a612217`
